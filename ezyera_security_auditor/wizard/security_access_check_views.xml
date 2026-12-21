@@ -40,6 +40,7 @@
                         </list>
                     </field>
                 </div>
+                <p class="text-muted small mt-3" invisible="not checked">Tip: export this for every user and model to Excel, or compare two users, with <a href="https://apps.odoo.com/apps/modules/20.0/ezyera_security_auditor_pro" target="_blank">Security Audit Pro</a>.</p>
                 <footer>
                     <button name="action_check" type="object" string="Check access" class="btn-primary"/>
                     <button string="Close" special="cancel"/>
