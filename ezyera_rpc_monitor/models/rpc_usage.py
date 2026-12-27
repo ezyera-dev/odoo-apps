@@ -67,8 +67,8 @@ class RpcUsage(models.Model):
                                    call_count, first_seen, last_seen, last_ip, last_user_agent,
                                    create_uid, write_uid, create_date, write_date)
             VALUES (%(endpoint)s, %(service)s, %(rpc_method)s, %(model)s, %(method)s, %(uid)s,
-                    1, now() at time zone 'UTC', now() at time zone 'UTC', %(ip)s, %(ua)s,
-                    1, 1, now() at time zone 'UTC', now() at time zone 'UTC')
+                    1, date_trunc('second', now() at time zone 'UTC'), date_trunc('second', now() at time zone 'UTC'), %(ip)s, %(ua)s,
+                    1, 1, date_trunc('second', now() at time zone 'UTC'), date_trunc('second', now() at time zone 'UTC'))
             ON CONFLICT (endpoint, service, rpc_method, model, method, COALESCE(user_id, 0))
             DO UPDATE SET call_count = rpc_usage.call_count + 1,
                           last_seen = EXCLUDED.last_seen,
