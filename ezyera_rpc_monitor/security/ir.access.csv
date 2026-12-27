@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_rpc_usage_system,Legacy RPC usage (admin),rpc.usage,base.group_system,crud,
