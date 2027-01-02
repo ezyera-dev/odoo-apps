@@ -177,9 +177,12 @@ class SecurityRiskFinding(models.Model):
                     detail=f"Domain: {line.domain or '(empty)'}",
                     recommendation="Test this as an administrator too; only sudo() bypasses restrictions."))
 
+        active_std_restrictions = lines.filtered(lambda a: not a.group_id and a.is_standard)
         for line in self._access_lines(active=False).filtered('is_standard'):
             if line.group_id:
                 continue
+            if active_std_restrictions.filtered(lambda a: a.model_id == line.model_id):
+                continue  # a module replaced it with its own restriction (e.g. eCommerce pricelists)
             res.append(self._vals(
                 'archived_rule', 'high', f'archived-restriction:{line.id}',
                 f"Standard restriction '{line.name}' on {line.model_id.model} is archived",

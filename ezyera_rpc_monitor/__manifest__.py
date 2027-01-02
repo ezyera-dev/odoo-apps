@@ -1,7 +1,7 @@
 {
     'name': 'XML-RPC Usage Monitor | Odoo 22 Readiness | JSON-2 Migration | API Calls Log',
-    'summary': 'Find every integration still calling /xmlrpc or /jsonrpc before Odoo 22 removes them, and see the JSON-2 call to use instead',
-    'version': '20.0.1.0.1',
+    'summary': 'Find every user, model and method still calling /xmlrpc or /jsonrpc before Odoo 22 removes them',
+    'version': '20.0.1.0.2',
     'category': 'Administration',
     'author': 'EzyEra',
     'website': 'https://github.com/ezyera-dev',
