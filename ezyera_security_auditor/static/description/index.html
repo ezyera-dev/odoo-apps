@@ -1,0 +1,62 @@
+<section class="oe_container" style="padding:24px 0;">
+  <div class="oe_row" style="max-width:1000px;margin:auto;">
+    <h2 style="color:#714B67;text-align:center;">Security Audit &amp; Access Rights Checker for Odoo 17</h2>
+    <h4 style="text-align:center;color:#555;">Check user permissions, access rights and record rules in one click: see who can see what, and find the settings that put your data at risk.</h4>
+    <p style="margin-top:20px;">
+      In Odoo 17, what a user can see depends on two layers: access rights (which groups can read, write,
+      create or delete a model) and record rules (which records, global or per group). Reading them one by one
+      does not tell you what a user really ends up with. This module checks your database in one click and
+      explains every finding in plain words.
+    </p>
+  </div>
+</section>
+
+<section class="oe_container" style="padding:16px 0;background:#f8f4f7;">
+  <div class="oe_row" style="max-width:1000px;margin:auto;">
+    <h3 style="color:#714B67;">What the security audit checks</h3>
+    <ul>
+      <li><b>Portal and public access</b>: external groups that can write, create or delete records with no record rule limiting which ones (High), and custom access rights that let them read every record. Global multi-company rules are not counted as protection, because they limit by company, not by user.</li>
+      <li><b>Group rules that open everything</b>: a custom rule with an always-true domain on a model where other group rules are limited. Group rules add up with OR, so members bypass the others.</li>
+      <li><b>Archived standard global rules</b>: for example a multi-company rule that no longer applies, when no other rule replaces it.</li>
+      <li><b>Broad delete rights</b>: custom access rights letting every internal user delete all records of a model.</li>
+      <li><b>Custom global rules</b>, which also apply to administrators.</li>
+      <li><b>Administrators</b>: every admin, admins who have not logged in for 90 days, and too many admins.</li>
+      <li><b>API keys</b> on administrator accounts.</li>
+      <li><b>Inactive users</b> who have not logged in for 90 days.</li>
+    </ul>
+    <p>Each finding has a severity, why it matters, and what to do. Mark a finding as <b>Accepted risk</b> and later scans keep it out of your way.
+       Standard settings Odoo ships on purpose (for example chatter messages, which Odoo protects in code) are not reported, so a fresh database comes out clean.</p>
+    <img src="findings.png" class="img img-responsive" style="max-width:100%;border:1px solid #ddd;margin:12px 0;"/>
+    <img src="finding_detail.png" class="img img-responsive" style="max-width:100%;border:1px solid #ddd;margin:12px 0;"/>
+  </div>
+</section>
+
+<section class="oe_container" style="padding:16px 0;">
+  <div class="oe_row" style="max-width:1000px;margin:auto;">
+    <h3 style="color:#714B67;">Who Can See What: user permissions checker</h3>
+    <p>Pick any user and any model. The module uses Odoo's own access checks to show, for read, write, create and delete:</p>
+    <ul>
+      <li>whether the operation is allowed,</li>
+      <li>how many records the user reaches out of the total,</li>
+      <li>the effective domain Odoo applies after all record rules,</li>
+      <li>which groups' access rights grant it, and every access right and record rule that applies to that user.</li>
+    </ul>
+    <p>Use it to answer "why can this user see that record?" in seconds, or to test a new role before giving it to people.</p>
+    <img src="who_can_see_what.png" class="img img-responsive" style="max-width:100%;border:1px solid #ddd;margin:12px 0;"/>
+  </div>
+</section>
+
+<section class="oe_container" style="padding:16px 0;background:#f8f4f7;">
+  <div class="oe_row" style="max-width:1000px;margin:auto;">
+    <h3 style="color:#714B67;">How to use</h3>
+    <ol>
+      <li>Install the module (it depends on <code>base</code> only).</li>
+      <li>Go to <b>Settings &gt; Users &amp; Companies &gt; Security Auditor</b> (administrators only).</li>
+      <li>Open <b>Security Risk Findings</b> and click <b>Run scan</b>.</li>
+      <li>Open <b>Who Can See What</b> to check a user on a model.</li>
+    </ol>
+    <p>The scan only reads your configuration. It never changes access rights, record rules, users or groups.</p>
+    <p>Upgrading to Odoo 20? The same app exists for Odoo 20, where access rights and record rules are merged into one model.</p>
+    <p style="color:#777;font-size:13px;">Made by EzyEra. Tested on Odoo 17.0 Community. Questions or ideas: ezyera.dev@gmail.com</p>
+  </div>
+</section>

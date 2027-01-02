@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="security_access_check_view_form" model="ir.ui.view">
+        <field name="name">security.access.check.form</field>
+        <field name="model">security.access.check</field>
+        <field name="arch" type="xml">
+            <form string="Who Can See What">
+                <p class="text-muted">
+                    Pick a user and a model to see which operations Odoo allows, how many records
+                    they reach, and which access rights and record rules decide it.
+                </p>
+                <group>
+                    <group>
+                        <field name="user_id" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="model_id" options="{'no_create': True}"/>
+                    </group>
+                </group>
+                <field name="checked" invisible="1"/>
+                <div invisible="not checked">
+                    <field name="line_ids" readonly="1">
+                        <tree decoration-danger="not allowed" decoration-success="allowed and record_count == total_count">
+                            <field name="operation"/>
+                            <field name="allowed" string="Allowed" width="70px"/>
+                            <field name="record_count"/>
+                            <field name="total_count"/>
+                            <field name="domain"/>
+                            <field name="group_names"/>
+                        </tree>
+                    </field>
+                    <separator string="Access rights that apply to this user"/>
+                    <field name="model_access_ids" readonly="1">
+                        <tree>
+                            <field name="name"/>
+                            <field name="group_id"/>
+                            <field name="perm_read"/>
+                            <field name="perm_write"/>
+                            <field name="perm_create"/>
+                            <field name="perm_unlink"/>
+                        </tree>
+                    </field>
+                    <separator string="Record rules that apply to this user"/>
+                    <field name="rule_ids" readonly="1">
+                        <tree>
+                            <field name="name"/>
+                            <field name="groups" widget="many2many_tags"/>
+                            <field name="domain_force"/>
+                            <field name="perm_read"/>
+                            <field name="perm_write"/>
+                            <field name="perm_create"/>
+                            <field name="perm_unlink"/>
+                        </tree>
+                    </field>
+                </div>
+                <footer>
+                    <button name="action_check" type="object" string="Check access" class="btn-primary"/>
+                    <button string="Close" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="security_access_check_action" model="ir.actions.act_window">
+        <field name="name">Who Can See What</field>
+        <field name="res_model">security.access.check</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>
