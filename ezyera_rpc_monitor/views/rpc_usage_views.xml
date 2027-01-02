@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rpc_usage_view_list" model="ir.ui.view">
+        <field name="name">rpc.usage.list</field>
+        <field name="model">rpc.usage</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" decoration-muted="state == 'quiet'">
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="endpoint"/>
+                <field name="call_name"/>
+                <field name="call_count" sum="Total calls"/>
+                <field name="last_seen"/>
+                <field name="last_ip" optional="show"/>
+                <field name="last_user_agent" optional="hide"/>
+                <field name="state" widget="badge" decoration-danger="state == 'active'" decoration-muted="state == 'quiet'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="rpc_usage_view_form" model="ir.ui.view">
+        <field name="name">rpc.usage.form</field>
+        <field name="model">rpc.usage</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <div class="oe_title"><h1><field name="call_name"/></h1></div>
+                    <group>
+                        <group string="Legacy call">
+                            <field name="endpoint"/>
+                            <field name="service"/>
+                            <field name="rpc_method"/>
+                            <field name="model"/>
+                            <field name="method"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group string="Activity">
+                            <field name="call_count"/>
+                            <field name="first_seen"/>
+                            <field name="last_seen"/>
+                            <field name="last_ip"/>
+                            <field name="last_user_agent"/>
+                            <field name="state"/>
+                        </group>
+                    </group>
+                    <div class="text-muted small mt-3">Need the JSON-2 code for each call, a migration tracker and alerts?
+                        See <b>XML-RPC Usage Monitor Pro</b> by EzyEra on the Odoo Apps Store.</div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="rpc_usage_view_search" model="ir.ui.view">
+        <field name="name">rpc.usage.search</field>
+        <field name="model">rpc.usage</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="model"/>
+                <field name="user_id"/>
+                <field name="last_ip"/>
+                <filter name="recent" string="Seen in last 30 days"
+                        domain="[('last_seen', '&gt;=', 'today -30d')]"/>
+                <filter name="xmlrpc" string="XML-RPC" domain="[('endpoint', 'in', ('/xmlrpc', '/xmlrpc/2'))]"/>
+                <filter name="jsonrpc" string="JSON-RPC" domain="[('endpoint', '=', '/jsonrpc')]"/>
+                <group>
+                    <filter name="group_user" string="User / integration" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_model" string="Model" context="{'group_by': 'model'}"/>
+                    <filter name="group_endpoint" string="Endpoint" context="{'group_by': 'endpoint'}"/>
+                    <filter name="group_ip" string="IP address" context="{'group_by': 'last_ip'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="rpc_usage_action" model="ir.actions.act_window">
+        <field name="name">XML-RPC Usage (Odoo 22 readiness)</field>
+        <field name="res_model">rpc.usage</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_group_user': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No legacy RPC calls recorded yet</p>
+            <p>Every successful call to /xmlrpc, /xmlrpc/2 or /jsonrpc is counted here,
+               per user, model and method. Those endpoints are removed in Odoo 22:
+               move each integration listed here to JSON-2 before you upgrade.</p>
+        </field>
+    </record>
+
+    <menuitem id="rpc_usage_menu" name="XML-RPC Usage (Odoo 22)"
+              parent="base.menu_users" action="rpc_usage_action" sequence="60"/>
+</odoo>

@@ -1,0 +1,58 @@
+<section class="oe_container" style="padding:24px 0;">
+  <div class="oe_row" style="max-width:1000px;margin:auto;">
+    <h2 style="color:#714B67;text-align:center;">XML-RPC Usage Monitor</h2>
+    <h4 style="text-align:center;color:#555;">Find every integration that will break when Odoo 22 removes XML-RPC and JSON-RPC.</h4>
+    <p style="margin-top:20px;">
+      Odoo deprecated the <code>/xmlrpc</code>, <code>/xmlrpc/2</code> and <code>/jsonrpc</code> endpoints in Odoo 19
+      and plans to remove them in Odoo 22. Shop connectors, BI tools, n8n or Zapier flows, scripts written years ago:
+      anything still using them will stop working after the upgrade. Odoo only writes a warning to the server log,
+      without saying who made the call. This module shows you exactly who still uses the old API.
+    </p>
+  </div>
+</section>
+
+<section class="oe_container" style="padding:16px 0;background:#f8f4f7;">
+  <div class="oe_row" style="max-width:1000px;margin:auto;">
+    <h3 style="color:#714B67;">What you see</h3>
+    <ul>
+      <li><b>Every legacy call, grouped by user</b>: which endpoint, which model and method (for example <code>res.partner.search_read</code>), and how many times.</li>
+      <li><b>When and from where</b>: first and last time seen, the last IP address and the client name (for example <code>Python-xmlrpc</code> or <code>n8n</code>), so you can tell integrations apart.</li>
+      <li><b>Logins over the old API</b>: <code>authenticate</code> and <code>login</code> calls.</li>
+      <li><b>Status</b>: "Still in use", or "Not seen for 30 days" once an integration has stopped calling.</li>
+      <li>Filters and grouping by user, model, endpoint and IP address. Export the list like any Odoo list.</li>
+    </ul>
+    <img src="usage_list.png" class="img img-responsive" style="max-width:100%;border:1px solid #ddd;margin:12px 0;"/>
+    <img src="usage_detail.png" class="img img-responsive" style="max-width:100%;border:1px solid #ddd;margin:12px 0;"/>
+  </div>
+</section>
+
+<section class="oe_container" style="padding:16px 0;">
+  <div class="oe_row" style="max-width:1000px;margin:auto;">
+    <h3 style="color:#714B67;">Safe to run in production</h3>
+    <ul>
+      <li>Passwords and API keys are <b>never stored</b>.</li>
+      <li>Only calls that succeed are counted, so failed logins and random requests cannot fill the table.</li>
+      <li>One line per user, model and method with a counter: the table stays small however many calls you get.</li>
+      <li>If the monitor ever fails, the integration's call still goes through.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="oe_container" style="padding:16px 0;background:#f8f4f7;">
+  <div class="oe_row" style="max-width:1000px;margin:auto;">
+    <h3 style="color:#714B67;">How to use</h3>
+    <ol>
+      <li>Install the module (it depends on <code>base</code> and <code>rpc</code>).</li>
+      <li>Leave it running while your integrations do their normal work, ideally a full week or month, to catch weekly and monthly jobs.</li>
+      <li>Go to <b>Settings &gt; Users &amp; Companies &gt; XML-RPC Usage (Odoo 22)</b> (administrators only).</li>
+      <li>Move each integration in the list to JSON-2 (<code>POST /json/2/&lt;model&gt;/&lt;method&gt;</code> with an API key).</li>
+    </ol>
+    <p><b>Note:</b> calls are recorded when Odoo knows which database they are for, which is the case on most servers
+      (one database, or a database chosen by domain with <code>dbfilter</code>). On a server that hosts several databases
+      without a filter, Odoo answers these calls before loading any module, so they cannot be counted.</p>
+    <p><b>Need more?</b> <i>XML-RPC Usage Monitor Pro</i> adds the ready-to-paste JSON-2 code for every call,
+      a migration tracker that warns you when a "ported" integration is still using the old API, email alerts
+      for new callers, and an "Odoo 22 readiness" report.</p>
+    <p style="color:#777;font-size:13px;">Made by EzyEra. Tested on Odoo 19.0 Community. Questions or ideas: ezyera.dev@gmail.com</p>
+  </div>
+</section>
