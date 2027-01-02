@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="security_risk_finding_view_list" model="ir.ui.view">
+        <field name="name">security.risk.finding.list</field>
+        <field name="model">security.risk.finding</field>
+        <field name="arch" type="xml">
+            <list string="Security Risk Findings" create="false"
+                  decoration-danger="severity == 'high'" decoration-warning="severity == 'medium'"
+                  decoration-muted="state == 'accepted'">
+                <header>
+                    <button name="action_run_scan" type="object" string="Run scan" class="btn-primary" display="always"/>
+                </header>
+                <field name="severity" widget="badge"
+                       decoration-danger="severity == 'high'" decoration-warning="severity == 'medium'"
+                       decoration-info="severity == 'low'"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="user_id" optional="show"/>
+                <field name="group_id" optional="show"/>
+                <field name="model_id" optional="show"/>
+                <field name="state" optional="hide"/>
+                <field name="scan_date" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="security_risk_finding_view_form" model="ir.ui.view">
+        <field name="name">security.risk.finding.form</field>
+        <field name="model">security.risk.finding</field>
+        <field name="arch" type="xml">
+            <form string="Security Risk Finding" create="false">
+                <header>
+                    <button name="action_accept" type="object" string="Accept risk" invisible="state == 'accepted'"/>
+                    <button name="action_reopen" type="object" string="Reopen" invisible="state == 'open'"/>
+                    <button name="action_open_access" type="object" string="Open access right / rule" invisible="not model_access_id and not rule_id"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="severity" readonly="1" widget="badge"
+                                   decoration-danger="severity == 'high'" decoration-warning="severity == 'medium'"
+                                   decoration-info="severity == 'low'"/>
+                            <field name="category" readonly="1"/>
+                            <field name="scan_date"/>
+                        </group>
+                        <group>
+                            <field name="user_id" readonly="1" invisible="not user_id"/>
+                            <field name="group_id" readonly="1" invisible="not group_id"/>
+                            <field name="model_id" readonly="1" invisible="not model_id"/>
+                            <field name="model_access_id" readonly="1" invisible="not model_access_id"/>
+                            <field name="rule_id" readonly="1" invisible="not rule_id"/>
+                        </group>
+                    </group>
+                    <group string="Why it matters">
+                        <field name="detail" nolabel="1" colspan="2" readonly="1"/>
+                    </group>
+                    <group string="What to do">
+                        <field name="recommendation" nolabel="1" colspan="2" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="security_risk_finding_view_search" model="ir.ui.view">
+        <field name="name">security.risk.finding.search</field>
+        <field name="model">security.risk.finding</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="group_id"/>
+                <field name="model_id"/>
+                <filter name="open" string="Open" domain="[('state', '=', 'open')]"/>
+                <filter name="accepted" string="Accepted risks" domain="[('state', '=', 'accepted')]"/>
+                <separator/>
+                <filter name="high" string="High" domain="[('severity', '=', 'high')]"/>
+                <filter name="medium" string="Medium" domain="[('severity', '=', 'medium')]"/>
+                <filter name="low" string="Low" domain="[('severity', '=', 'low')]"/>
+                <group>
+                    <filter name="group_severity" string="Severity" context="{'group_by': 'severity'}"/>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category'}"/>
+                    <filter name="group_user" string="User" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="security_risk_finding_action" model="ir.actions.act_window">
+        <field name="name">Security Risk Findings</field>
+        <field name="res_model">security.risk.finding</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_open': 1, 'search_default_group_severity': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No findings yet</p>
+            <p>Click <b>Run scan</b> to check access rights, record rules, administrators, API keys and inactive users.</p>
+        </field>
+    </record>
+</odoo>
